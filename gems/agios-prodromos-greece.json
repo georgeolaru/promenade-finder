@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-08-08T12:05:00.000Z",
+  "places": [
+    {
+      "name": "Ta Kokkinogia tou Saki",
+      "type": "restaurant",
+      "area": "southern entrance to Agios Prodromos",
+      "evidence": "Sakis Adamou founded the taverna in 1992 and still runs it with his family; the property also has a children's playground and a natural-grass football field.",
+      "confidence": "high",
+      "lat": 40.4617796,
+      "lon": 23.3813403,
+      "approx": false,
+      "sources": [
+        {
+          "title": "Ta Kokkinogia tou Saki — official story",
+          "url": "https://agiosprodromos.gr/about"
+        }
+      ]
+    },
+    {
+      "name": "Billy's Taverna",
+      "type": "restaurant",
+      "area": "Agios Prodromos village",
+      "evidence": "The family's own history traces the business to Grandfather Vassilis in the 1940s and says the grandson maintains the taverna today.",
+      "confidence": "high",
+      "lat": 40.4659399,
+      "lon": 23.3794557,
+      "approx": true,
+      "sources": [
+        {
+          "title": "Billy's Taverna — official family history",
+          "url": "https://souvlakiaagiosprodromos.gr/about-us/"
+        }
+      ]
+    }
+  ]
+}

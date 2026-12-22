@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-08-08T11:13:54.931Z",
+  "places": [
+    {
+      "name": "Erodios",
+      "type": "restaurant",
+      "area": "port and marina waterfront",
+      "evidence": "Several recent traveler reports describe the whole family serving and hosting at this small waterfront restaurant; ownership is supported by reviews rather than a first-party profile.",
+      "confidence": "medium",
+      "lat": 40.2390319,
+      "lon": 23.2810411,
+      "approx": false,
+      "sources": [
+        {
+          "title": "Erodios — Tripadvisor",
+          "url": "https://www.tripadvisor.com/Restaurant_Review-g667132-d4274886-Reviews-Erodios-Nea_Moudania_Halkidiki_Region_Central_Macedonia.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+{
+  "generatedAt": "2026-08-08",
+  "clamped": false,
+  "place": {
+    "display_name": "Νέα Ποτίδαια, Δήμος Νέας Προποντίδας, Περιφερειακή Ενότητα Χαλκιδικής, Περιφέρεια Κεντρικής Μακεδονίας, Αποκεντρωμένη Διοίκηση Μακεδονίας - Θράκης, 632 00, Ελλάς",
+    "lat": "40.1943084",
+    "lon": "23.3278856",
+    "osm_type": "node",
+    "addresstype": "village"
+  },
+  "result": {
+    "status": "strong",
+    "areas": [
+      {
+        "score": 3114,
+        "names": [
+          "Βενιζέλου"
+        ],
+        "label": "Nea Potidea East Beach · Venizelou",
+        "alert": "Recent condition warning (7 Aug 2026): a repeat visitor reports dry seaweed, litter and sharp burrs on free public sections. Similar complaints appeared in 2024–25; the municipality announced a clean-up on 11 Jun 2026. Treat cleanliness as variable, not guaranteed.",
+        "note": "Best family match on paper: long, wide sandy beach, shallow warm water and organized sections. Verify the exact frontage shortly before booking and favor a currently maintained organized sector.",
+        "sources": [
+          {
+            "title": "official family beach guide",
+            "url": "https://www.visit-halkidiki.gr/portfolio-view/nea-potidea-east-canal-beach/"
+          },
+          {
+            "title": "Blue Flag 2026",
+            "url": "https://www.blueflag.gr/el/beach/nea-potidaia-propontidas"
+          },
+          {
+            "title": "2024–25 free-beach complaints",
+            "url": "https://www.protothema.gr/greece/article/1653126/gemates-fukia-oi-eleutheres-paralies-sti-nea-potidaia-eno-oi-horoi-brosta-sta-beach-bar-einai-katharoi/"
+          },
+          {
+            "title": "11 Jun 2026 municipal clean-up report",
+            "url": "https://www.theopinion.gr/perifereiaka-nea/chalkidiki-katharistike-i-paralia-tis-n-potidaias/"
+          }
+        ],
+        "center": [
+          40.19342226892858,
+          23.33560298361679
+        ],
+        "hull": [
+          [
+            40.196231250000004,
+            23.332881683333333
+          ],
+          [
+            40.19602655,
+            23.33298945
+          ],
+          [
+            40.19520775,
+            23.333420516666667
+          ],
+          [
+            40.1949891,
+            23.333537733333333
+          ],
+          [
+            40.1947565,
+            23.3336644
+          ],
+          [
+            40.1945239,
+            23.333791066666667
+          ],
+          [
+            40.194289483333336,
+            23.333918966666666
+          ],
+          [
+            40.194053249999996,
+            23.3340481
+          ],
+          [
+            40.19381701666667,
+            23.334177233333335
+          ],
+          [
+            40.19173395,
+            23.3357607
+          ],
+          [
+            40.189708393749996,
+            23.3386485125
+          ],
+          [
+            40.189877,
+            23.338733249999997
+          ],
+          [
+            40.190646725,
+            23.3383728
+          ],
+          [
+            40.191902150000004,
+            23.337712
+          ],
+          [
+            40.196641150000005,
+            23.3346247
+          ],
+          [
+            40.19658615,
+            23.33429245
+          ]
+        ],
+        "cellCount": 11,
+        "highlightWays": [
+          {
+            "id": 169363640,
+            "kind": "pedestrian",
+            "tags": {
+              "highway": "pedestrian",
+              "int_name": "Venizelou",
+              "lit": "yes",
+              "maxspeed": "50",
+              "name": "Βενιζέλου",
+              "oneway": "no",
+              "source": "Bing Aerial Imagery Zoom Level 18",
+              "surface": "asphalt"
+            },
+            "name": "Βενιζέλου",
+            "coords": [
+              [
+                40.1963336,
+                23.3328278
+              ],
+              [
+                40.1951054,
+                23.3334744
+              ],
+              [
+                40.1944076,
+                23.3338544
+              ],
+              [
+                40.1936989,
+                23.3342418
+              ]
+            ]
+          }
+        ],
+        "evidence": {
+          "pedestrianMeters": 315,
+          "livingStreetMeters": 0,
+          "footpathMeters": 0,
+          "parkPathMeters": 21,
+          "beachMeters": 1667,
+          "pierMeters": 0,
+          "foodPlaces": 0,
+          "otherPois": 0,
+          "playgrounds": 0,
+          "furniture": 0,
+          "squares": [],
+          "waterfront": true,
+          "park": true,
+          "promenadeName": false
+        }
+      },
+      {
+        "score": 718,
+        "names": [],
+        "label": "Portes · west-coast beach north of canal",
+        "note": "Quieter west-coast section with fine golden sand and fewer organized facilities. The official description does not confirm a long shallow entry, so check the waterline before making it the toddler base.",
+        "sources": [
+          {
+            "title": "official west beach guide",
+            "url": "https://visit-centralmacedonia.gr/en/what-to-do/73/sun-sea/604/nea-potidea-beach-west-of-the-canal"
+          }
+        ],
+        "center": [
+          40.20061511715686,
+          23.320590116176476
+        ],
+        "hull": [
+          [
+            40.2035556,
+            23.3199806
+          ],
+          [
+            40.20261405,
+            23.32012545
+          ],
+          [
+            40.2023198,
+            23.3201717
+          ],
+          [
+            40.197946575,
+            23.32096065
+          ],
+          [
+            40.197778825,
+            23.321056974999998
+          ],
+          [
+            40.197976958333335,
+            23.321052616666666
+          ],
+          [
+            40.20054724285714,
+            23.320719828571427
+          ],
+          [
+            40.20361605,
+            23.320127483333334
+          ]
+        ],
+        "cellCount": 6,
+        "highlightWays": [],
+        "evidence": {
+          "pedestrianMeters": 0,
+          "livingStreetMeters": 0,
+          "footpathMeters": 0,
+          "parkPathMeters": 0,
+          "beachMeters": 1330,
+          "pierMeters": 0,
+          "foodPlaces": 0,
+          "otherPois": 0,
+          "playgrounds": 0,
+          "furniture": 0,
+          "squares": [],
+          "waterfront": true,
+          "park": false,
+          "promenadeName": false
+        }
+      },
+      {
+        "score": 709,
+        "names": [],
+        "label": "Agios Mamas coast · northern section",
+        "note": "A quieter mapped continuation toward Agios Mamas. The official guide describes the wider 3.5 km coast as sandy, shallow and clear, with both organized and open sections — a strong nearby option with small children.",
+        "sources": [
+          {
+            "title": "official Agios Mamas beach guide",
+            "url": "https://www.visit-halkidiki.gr/portfolio-view/agios-mamas/"
+          }
+        ],
+        "center": [
+          40.20849522185375,
+          23.330728427891156
+        ],
+        "hull": [
+          [
+            40.20727885833334,
+            23.330191483333333
+          ],
+          [
+            40.20568459375,
+            23.33020616875
+          ],
+          [
+            40.205638625,
+            23.330679245833334
+          ],
+          [
+            40.210958758333334,
+            23.331454683333334
+          ],
+          [
+            40.211425500000004,
+            23.3310725375
+          ],
+          [
+            40.21119268,
+            23.33100099
+          ],
+          [
+            40.210749,
+            23.33086735
+          ],
+          [
+            40.210305319999996,
+            23.33073371
+          ],
+          [
+            40.21008467857143,
+            23.330674185714287
+          ],
+          [
+            40.20986523571428,
+            23.330621957142856
+          ],
+          [
+            40.20942635,
+            23.3305175
+          ],
+          [
+            40.208768021428575,
+            23.330360814285715
+          ],
+          [
+            40.2085595625,
+            23.3303121625
+          ],
+          [
+            40.20836208750001,
+            23.3302670875
+          ],
+          [
+            40.2081646125,
+            23.330222012500002
+          ]
+        ],
+        "cellCount": 6,
+        "highlightWays": [],
+        "evidence": {
+          "pedestrianMeters": 0,
+          "livingStreetMeters": 0,
+          "footpathMeters": 0,
+          "parkPathMeters": 0,
+          "beachMeters": 1212,
+          "pierMeters": 0,
+          "foodPlaces": 1,
+          "otherPois": 0,
+          "playgrounds": 0,
+          "furniture": 0,
+          "squares": [],
+          "waterfront": true,
+          "park": false,
+          "promenadeName": false
+        }
+      },
+      {
+        "score": 670,
+        "names": [],
+        "label": "Portes · east beach near the canal",
+        "note": "Closest northern mapped beach strip to the canal, with food stops nearby. A practical local guide reports a longer shallow entry here than on the central stretch; inspect current cleaning before settling on an open public section.",
+        "sources": [
+          {
+            "title": "practical Nea Potidea guide",
+            "url": "https://nikana.gr/en/tourist-guide/kassandra/places/2544/nea-potidea"
+          },
+          {
+            "title": "official east beach guide",
+            "url": "https://visit-centralmacedonia.gr/en/what-to-do/73/sun-sea/347/nea-potidea-beach-%28eastern%29"
+          }
+        ],
+        "center": [
+          40.202286402249996,
+          23.330554728916667
+        ],
+        "hull": [
+          [
+            40.204387329999996,
+            23.33020738
+          ],
+          [
+            40.201740055555554,
+            23.3303321
+          ],
+          [
+            40.20151169285714,
+            23.33034962857143
+          ],
+          [
+            40.200821649999995,
+            23.3304512
+          ],
+          [
+            40.20013160714286,
+            23.33055277142857
+          ],
+          [
+            40.2000604,
+            23.33073775
+          ],
+          [
+            40.2002271,
+            23.330901175
+          ],
+          [
+            40.200718699999996,
+            23.330882675
+          ],
+          [
+            40.2009645,
+            23.330873425
+          ],
+          [
+            40.204512375,
+            23.330657454166666
+          ]
+        ],
+        "cellCount": 5,
+        "highlightWays": [],
+        "evidence": {
+          "pedestrianMeters": 0,
+          "livingStreetMeters": 0,
+          "footpathMeters": 0,
+          "parkPathMeters": 0,
+          "beachMeters": 1027,
+          "pierMeters": 0,
+          "foodPlaces": 2,
+          "otherPois": 0,
+          "playgrounds": 0,
+          "furniture": 0,
+          "squares": [],
+          "waterfront": true,
+          "park": false,
+          "promenadeName": false
+        }
+      },
+      {
+        "score": 601,
+        "names": [],
+        "label": "Nea Potidea canal park & playground",
+        "note": "Short green stroller break with a mapped playground, useful before dinner rather than as a full promenade. Keep children close beside the canal and roads.",
+        "sources": [
+          {
+            "title": "official canal guide",
+            "url": "https://www.visit-halkidiki.gr/portfolio-view/canal-of-nea-potidea/"
+          },
+          {
+            "title": "local guide to parks and playgrounds",
+            "url": "https://nikana.gr/en/tourist-guide/kassandra/places/2544/nea-potidea"
+          }
+        ],
+        "center": [
+          40.19367841166667,
+          23.32791313666667
+        ],
+        "hull": [
+          [
+            40.194347949999994,
+            23.3277121
+          ],
+          [
+            40.193292774999996,
+            23.327763524999998
+          ],
+          [
+            40.193337325,
+            23.328112775
+          ],
+          [
+            40.19352995,
+            23.3281902
+          ],
+          [
+            40.194375449999995,
+            23.327906650000003
+          ],
+          [
+            40.19445944,
+            23.32777244
+          ]
+        ],
+        "cellCount": 2,
+        "highlightWays": [],
+        "evidence": {
+          "pedestrianMeters": 94,
+          "livingStreetMeters": 0,
+          "footpathMeters": 0,
+          "parkPathMeters": 0,
+          "beachMeters": 0,
+          "pierMeters": 0,
+          "foodPlaces": 0,
+          "otherPois": 2,
+          "playgrounds": 1,
+          "furniture": 0,
+          "squares": [],
+          "waterfront": false,
+          "park": true,
+          "promenadeName": false
+        }
+      }
+    ]
+  }
+}

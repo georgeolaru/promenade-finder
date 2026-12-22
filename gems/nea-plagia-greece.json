@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-08-08T11:13:02.515Z",
+  "places": [
+    {
+      "name": "Kochyli Taverna",
+      "type": "restaurant",
+      "area": "Nea Plagia beachfront (with Kochyli Studios)",
+      "evidence": "The business describes itself as a small family operation running the studios and taverna since 1995; Thanos Toumpakis is listed as the contact person.",
+      "confidence": "high",
+      "lat": 40.2584367,
+      "lon": 23.2011305,
+      "approx": false,
+      "sources": [
+        {
+          "title": "Kochyli Garden Studios and Taverna — Filoxeno",
+          "url": "https://www.filoxeno.com/minipage/index/en/accommodation/filoxeno/110906/kochyli-garden-studios"
+        }
+      ]
+    }
+  ]
+}

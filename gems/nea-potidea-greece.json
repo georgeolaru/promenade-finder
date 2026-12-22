@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-08-08T11:14:07.708Z",
+  "places": [
+    {
+      "name": "Marina Fish Restaurant",
+      "type": "restaurant",
+      "area": "Nea Potidea west harbour / canal mouth",
+      "evidence": "A current Athinorama profile names owner Kostas Kanakaris and says he personally selects the fish and seafood.",
+      "confidence": "high",
+      "lat": 40.1954974,
+      "lon": 23.3239199,
+      "approx": false,
+      "sources": [
+        {
+          "title": "Marina Fish Restaurant — Athinorama",
+          "url": "https://www.athinorama.gr/restaurants/3074807/marina-fish-restaurant-thalassini-nostimia-me-neo-dimiourgiko-ruthmo/"
+        }
+      ]
+    },
+    {
+      "name": "Parko Restaurant",
+      "type": "restaurant",
+      "area": "Nea Potidea, beside the canal park",
+      "evidence": "The restaurant's own site names Tasos Kasidis as owner and welcomes guests in his name.",
+      "confidence": "high",
+      "lat": 40.1950327,
+      "lon": 23.3276057,
+      "approx": false,
+      "sources": [
+        {
+          "title": "Parko Restaurant — official site",
+          "url": "https://parkorestaurant.com/en/"
+        }
+      ]
+    }
+  ]
+}

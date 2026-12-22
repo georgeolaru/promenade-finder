@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-08-08T11:12:44.511Z",
+  "places": [
+    {
+      "name": "Aslanis Family Winery",
+      "type": "winery",
+      "area": "Nea Michaniona",
+      "evidence": "Regional producer directory explicitly describes Aslanis as a small owner-operated winery.",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Aslanis Family Winery — Meet the Great Macedonian Products",
+          "url": "https://macedoniathegreat.gr/producer/aslanis-winegmail-com/"
+        }
+      ]
+    }
+  ]
+}

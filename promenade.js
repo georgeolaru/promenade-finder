@@ -103,6 +103,26 @@
     return lower.concat(upper);
   }
 
+  // Apply to cached guides too. A living street can carry cars, and a pier
+  // can be an industrial access road. Neither by itself is evidence of a walk.
+  function includeArea(area, center) {
+    var ev = area.evidence;
+    var point = area.center || center;
+    var context = ev.park || ev.squares.length || ev.promenadeName ||
+      ev.beachMeters || ev.parkPathMeters || ev.footpathMeters || ev.playgrounds;
+    if (point) {
+      // Local review, scoped geographically so namesakes elsewhere survive.
+      if (Math.abs(point[0]-45.27)<.025 && Math.abs(point[1]-28.46)<.03 &&
+          area.label === 'Strada Vidin') return false;
+      if (Math.abs(point[0]-46.9398)<.001 && Math.abs(point[1]-26.38693)<.001 &&
+          !context && area.label === 'Walkable area') return false;
+    }
+    if (context || ev.pedestrianMeters) return true;
+    if (ev.livingStreetMeters && ev.foodPlaces < 2) return false;
+    if (ev.pierMeters && ev.foodPlaces < 2) return false;
+    return true;
+  }
+
   // --- main analysis ---
 
   function analyze(elements, opts) {
@@ -382,7 +402,8 @@
         return dist(cXY, aXY) <= opts.maxKm * 1000;
       });
     }
-    areas = areas.slice(0, 5);
+    // Exclude reviewed candidates without promoting weaker incidental paths.
+    areas = areas.slice(0, 5).filter(function (a) { return includeArea(a); });
 
     // verdict thresholds (calibrated against real localities, see test/calibrate.js).
     // "strong" needs social proof, not just walkable length — a long empty lane or
@@ -405,5 +426,5 @@
     };
   }
 
-  return { analyze: analyze, classifyWay: classifyWay, classifyNode: classifyNode, convexHull: convexHull, KEYWORD_RE: KEYWORD_RE };
+  return { analyze: analyze, includeArea: includeArea, classifyWay: classifyWay, classifyNode: classifyNode, convexHull: convexHull, KEYWORD_RE: KEYWORD_RE };
 });

@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-08-08T11:12:31.456Z",
+  "places": [
+    {
+      "name": "To Steki Tou Vasili",
+      "type": "restaurant",
+      "area": "Perea seafront, P. Kountouriotou 39",
+      "evidence": "Vasilis and Irene describe founding the restaurant together after both worked as cooks; the venue's history is told in their names and their own voice.",
+      "confidence": "high",
+      "lat": 40.5031042,
+      "lon": 22.911031,
+      "approx": false,
+      "sources": [
+        {
+          "title": "To Steki Tou Vasili — Hello Thessaloniki",
+          "url": "https://hellothessaloniki.gr/greek-taverns/to-steki-tou-vasili-restaurant-perea-thessaloniki/"
+        }
+      ]
+    },
+    {
+      "name": "Anestis Restaurant",
+      "type": "restaurant",
+      "area": "Thessalonikis–Michanionas 78, Peraia",
+      "evidence": "A family steak taverna operating for almost four decades, with recipes passed between generations; the business registry names Anestis Papazachariou as contact person.",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Anestis Restaurant — Hello Thessaloniki",
+          "url": "https://hellothessaloniki.gr/greek-taverns/anestis-restaurant-steak-house-peraia-thessaloniki/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-08-08T12:05:00.000Z",
+  "places": [
+    {
+      "name": "Barbouni",
+      "type": "restaurant",
+      "area": "pedestrian street, Nea Fokea",
+      "evidence": "A nine-table seafood restaurant and fishmonger owned by a local fisherman and his wife; the catch comes from the owner's boat and the family runs the dining room.",
+      "confidence": "high",
+      "lat": 40.1346013,
+      "lon": 23.4003193,
+      "approx": true,
+      "sources": [
+        {
+          "title": "Barbouni — Best of Thessaloniki",
+          "url": "https://bestofthessaloniki.com/en/bestof/barbouni-2/"
+        }
+      ]
+    }
+  ]
+}
