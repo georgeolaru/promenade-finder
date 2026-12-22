@@ -90,7 +90,8 @@
       "label": "Iași",
       "lat": 47.1615598,
       "lon": 27.5837814,
-      "count": 21
+      "count": 24,
+      "guide": "iasi-outings"
     },
     {
       "slug": "jurilovca-romania",

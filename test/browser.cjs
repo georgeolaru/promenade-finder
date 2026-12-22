@@ -75,8 +75,14 @@ async function run(driver, width, height) {
     };
     await p.goto(guide);
     await see('.row');
-    await count('.row', 5);
-    await count('.guide-pin.walk', 5);
+    await count('.outing', 4);
+    await count('.guide-pin.route:visible', 4);
+    await count('.route-line', 4);
+    await count('.guide-pin.walk', 0);
+    assert.ok(
+      await $('.route-filters').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      id + ' clipped filters'
+    );
     assert.equal(await $('h1').innerText(), 'Iași');
     await p.waitForFunction(() =>
       Array.from(document.querySelectorAll('#map canvas')).some(
@@ -85,9 +91,84 @@ async function run(driver, width, height) {
     );
     await p.evaluate(() => document.fonts.ready);
     await screen('guide');
+    await click('[data-value=timer]');
+    await count('.outing', 2);
+    await count('.route-line', 2);
     await click('[data-value=play]');
-    await count('.row', 1);
-    assert.match(await $('.row').innerText(), /Expoziției/);
+    await count('.outing', 2);
+    await count('.outing[data-id=copou]', 1);
+    await click('[data-action=filter][data-value=""]');
+    for (const [route, n] of [
+      ['inghetata', 3],
+      ['copou', 3],
+      ['la-pas', 4],
+      ['ciric', 3],
+    ]) {
+      if (route === 'inghetata') await click('.guide-pin.gelato i');
+      else await click('.row[data-id="' + route + '"] .result');
+      await see('.itinerary');
+      await count('.guide-pin.step:visible', n);
+      await count('.timeline li', n);
+      await count('.route-line', 1);
+      const points = await $('.guide-pin.step').evaluateAll((nodes) =>
+        nodes.map((el) => {
+          const { x, y, width, height } = el.getBoundingClientRect();
+          return [
+            x + width / 2,
+            y + height / 2,
+            el.contains(document.elementFromPoint(x + width / 2, y + height / 2)),
+          ];
+        })
+      );
+      assert.ok(
+        points.every((p) => p[2]),
+        route + ' inaccessible pin at ' + JSON.stringify(points)
+      );
+      assert.equal(new URL(p.url()).searchParams.get('item'), route);
+      const href = new URL(await $('.itinerary .links .primary').getAttribute('href'));
+      assert.equal(href.searchParams.get('travelmode'), 'walking');
+      assert.ok(href.searchParams.has('origin') && href.searchParams.has('destination'));
+      assert.equal(href.searchParams.get('waypoints').split('|').length, n - 2);
+      await screen(route);
+      if (route === 'inghetata') {
+        await action('save');
+        await click('#saved');
+        await action('reopen');
+        await see('.itinerary');
+        await click('.guide-pin.step:nth-of-type(2) i');
+        await see('[data-action=step][data-value="1"][aria-pressed=true]');
+        await click('#fit');
+        await count('.guide-pin.step.active', 0);
+        await click('[data-action=step][data-value="2"]');
+        await see('.guide-pin.active');
+        await click('[data-item=e21].place-link');
+        await see('h2:text("Cosi Buono")');
+        await p.reload();
+        await see('h2:text("Cosi Buono")');
+        assert.match(await $('.detail').innerText(), /Fântânele/);
+        await action('back');
+        await see('.itinerary');
+        await see('[data-action=save][aria-pressed=true]');
+        await action('save');
+      }
+      if (route === 'copou') {
+        await see('.tip a[href*="botanica.uaic.ro"]');
+        await click('[data-item=botanica]');
+        await see('h2:text("Grădina Botanică")');
+        await action('back');
+      }
+      await action('back');
+    }
+    await click('[data-action=tab][data-value=walk]');
+    await count('.row', 14);
+    await count('.guide-pin.walk', 14);
+    await p.reload();
+    await see('.row[data-id=w0]');
+    await count('.row', 14);
+    await screen('walks');
+    await click('[data-value=play]');
+    await count('.row', 4);
+    assert.match(await $('.row').first().innerText(), /Expoziției/);
     await click('[data-action=filter][data-value=""]');
     await action('save');
     await click('#saved');
@@ -95,7 +176,7 @@ async function run(driver, width, height) {
     await action('reopen');
     await see('.detail');
     await see('.detail .linkrow');
-    await click('.detail .linkrow');
+    await click('.detail .linkrow[data-item^=e]');
     await see('.pair');
     const href = new URL(await $('.pair a').getAttribute('href'));
     assert.equal(href.searchParams.get('travelmode'), 'walking');
@@ -121,7 +202,10 @@ async function run(driver, width, height) {
       await click('#grip');
     }
     await click('[data-action=tab][data-value=eat]');
-    await count('.row', 21);
+    await count('.row', 24);
+    await click('[data-action=filter][data-value=gelato]');
+    await count('.row', 2);
+    await count('.row[data-id=e23]', 1);
     await click('[data-action=filter][data-value=coffee]');
     assert.ok((await $('.row').count()) > 1);
     await click('.row[data-id=e0] .result');
@@ -174,14 +258,56 @@ async function run(driver, width, height) {
     await p.goto(guide + '?q=Iasi;Sibiu');
     await see('.stops');
     await count('.stops .chip', 2);
-    await p.goto(guide + '?p=Iasi');
+    await p.goto(guide + '?p=Iasi&item=w1');
+    await see('h2:text("Piața Eminescu")');
+    await action('back');
     await see('.guide-pin.walk');
-    await click('.guide-pin.walk i');
+    await click('.guide-pin.walk:visible i');
     await see('.detail');
+    await p.goto(guide + '?p=Iasi&item=la-pas');
+    await see('h2:text("Iașiul la pas")');
+    await count('.timeline li', 4);
+    // Reanalysis can return a different ranking or miss everything. Preserve
+    // the published stops and old links, including when loading recent history.
+    await p.route('**/nominatim.openstreetmap.org/search?*', (r) =>
+      r.fulfill({
+        json: [
+          {
+            lat: 47.16156,
+            lon: 27.58378,
+            osm_type: 'relation',
+            osm_id: 1,
+            addresstype: 'city',
+            display_name: 'Iași, România',
+            boundingbox: [47.11, 47.21, 27.5, 27.65],
+          },
+        ],
+      })
+    );
+    await p.route('**/interpreter', (r) => r.fulfill({ json: { elements: [] } }));
+    await action('back');
+    await click('[data-action=tab][data-value=walk]');
+    await action('refresh');
+    await p.waitForFunction(() =>
+      JSON.parse(localStorage.getItem('pf_history_v1') || '[]').some((h) => h.q.startsWith('Iași'))
+    );
+    await count('.row', 14);
+    await p.reload();
+    await see('.row[data-id=lapusneanu]');
+    await count('.row', 14);
+    await click('[data-action=tab][data-value=route]');
+    await count('.outing', 4);
+    await p.evaluate(() => localStorage.removeItem('pf_history_v1'));
+    // Supplementary material is optional. The city still loads if that request fails.
+    await p.route('**/walk/iasi-outings.json?*', (r) => r.fulfill({ status: 503 }));
+    await p.goto(guide + '?p=Iasi');
+    await see('.row[data-id=w0]');
+    await count('.row', 5);
+    await count('.tabs button', 2);
     assert.deepEqual(errors, []);
     console.log(
       id +
-        ' passed · guide, map, filters, bookmarks, refresh, saved route, search, multi-stop, legacy links and network fallback'
+        ' passed · 4 itineraries, directions, stops, guide, map, filters, bookmarks, refresh, saved route, search, multi-stop, legacy links and network fallback'
     );
   } finally {
     await b.close();

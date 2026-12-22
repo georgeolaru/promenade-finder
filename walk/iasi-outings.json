@@ -1,0 +1,743 @@
+{
+  "updated": "2026-12-22",
+  "attribution": "© OpenStreetMap contributors (ODbL) · OSRM foot / FOSSGIS",
+  "routes": [
+    {
+      "id": "inghetata",
+      "central": true,
+      "title": "O plimbare și o înghețată",
+      "short": "Lăpușneanu",
+      "art": "gelato",
+      "icon": "gelato",
+      "minutes": 45,
+      "summary": "Lăpușneanu → Piața Unirii → Cosi Buono",
+      "tip": "Verifică programul gelateriei, mai ales iarna. Pentru un ecler la plecare, Leche e lângă Casa de Cultură a Studenților.",
+      "extra": "Leche",
+      "sources": [
+        {
+          "title": "Destination Iași",
+          "url": "https://destinationiasi.ro/places/alexandru-lapusneanu-street/"
+        },
+        {
+          "title": "Iașul nostru",
+          "url": "https://www.iasulnostru.ro/p/cea-mai-noua-gelaterie-din-iasi"
+        }
+      ],
+      "distance": 640.5,
+      "duration": 512.2,
+      "steps": [
+        {
+          "title": "Strada Lăpușneanu",
+          "pause": 15,
+          "text": "Pornește de la Fundație. Caută pe drum curtea Muzeului Unirii și oprește-te la vitrinele anticariatelor.",
+          "place": "lapusneanu",
+          "point": [47.169032, 27.577437]
+        },
+        {
+          "title": "Piața Unirii",
+          "pause": 5,
+          "text": "La capătul pietonalului vezi statuia lui Cuza. Ia-o spre strada Arcu, pe la trecerile de pietoni.",
+          "place": "unirii",
+          "point": [47.166315, 27.579766],
+          "meters": 350.5,
+          "seconds": 280.4
+        },
+        {
+          "title": "Cosi Buono",
+          "pause": 15,
+          "text": "În spatele cinematografului Victoria, vizavi de Colegiul Național. Întreabă ce înghețată au făcut azi.",
+          "place": "Cosi Buono",
+          "point": [47.166194, 27.578185],
+          "meters": 290,
+          "seconds": 231.8
+        }
+      ],
+      "path": [
+        [47.169032, 27.577437],
+        [47.168769, 27.577644],
+        [47.16865, 27.577737],
+        [47.168377, 27.577934],
+        [47.168246, 27.578038],
+        [47.167925, 27.578292],
+        [47.167677, 27.578478],
+        [47.167645, 27.578504],
+        [47.16746, 27.578669],
+        [47.167386, 27.57873],
+        [47.16711, 27.578981],
+        [47.166693, 27.579365],
+        [47.166393, 27.57966],
+        [47.166315, 27.579766],
+        [47.166297, 27.579827],
+        [47.166274, 27.579813],
+        [47.165996, 27.579647],
+        [47.165974, 27.579727],
+        [47.16591, 27.579967],
+        [47.165888, 27.580046],
+        [47.16586, 27.580029],
+        [47.165778, 27.580326],
+        [47.165766, 27.580368],
+        [47.165661, 27.580304],
+        [47.16565, 27.580297],
+        [47.165691, 27.580138],
+        [47.165732, 27.579974],
+        [47.165886, 27.579354],
+        [47.165948, 27.579106],
+        [47.166121, 27.578456],
+        [47.166194, 27.578185]
+      ]
+    },
+    {
+      "id": "copou",
+      "title": "O dimineață cu copiii",
+      "short": "Copou",
+      "art": "greenhouse",
+      "icon": "park",
+      "minutes": 120,
+      "kids": true,
+      "summary": "Parcul Expoziției → Grădina Botanică",
+      "tip": "Traseul se oprește la poartă. Lăsați cam o oră pentru grădină. Intrarea e cu bilet, iar serele au program separat.",
+      "sources": [
+        {
+          "title": "Program și bilete · UAIC",
+          "url": "https://botanica.uaic.ro/"
+        },
+        {
+          "title": "Destination Iași",
+          "url": "https://destinationiasi.ro/places/anastasie-fatu-botanical-garden-2/"
+        }
+      ],
+      "distance": 491.6,
+      "duration": 393,
+      "steps": [
+        {
+          "title": "Parcul Expoziției",
+          "pause": 25,
+          "text": "Întâlnirea e la statuia lui Mihai Viteazul, pe bulevardul Carol I. Intrați în parc pe aleea din dreptul ei.",
+          "place": "Parcul Expoziției",
+          "point": [47.186245, 27.562789]
+        },
+        {
+          "title": "Lumea Copiilor",
+          "pause": 30,
+          "text": "Faceți o pauză de joacă, apoi continuați pe alei spre strada Dumbrava Roșie.",
+          "point": [47.185843, 27.560735],
+          "meters": 214.4,
+          "seconds": 171.3
+        },
+        {
+          "title": "Grădina Botanică",
+          "pause": 60,
+          "text": "Intrați pe la nr. 7, pe strada Dumbrava Roșie. Alegeți o singură zonă de explorat dacă cei mici au obosit.",
+          "place": "botanica",
+          "point": [47.186508, 27.557752],
+          "meters": 277.2,
+          "seconds": 221.7
+        }
+      ],
+      "path": [
+        [47.186245, 27.562789],
+        [47.186257, 27.562706],
+        [47.186294, 27.562675],
+        [47.186251, 27.562576],
+        [47.186244, 27.562559],
+        [47.186237, 27.562542],
+        [47.186213, 27.562488],
+        [47.186048, 27.562537],
+        [47.186046, 27.562462],
+        [47.186032, 27.562318],
+        [47.185635, 27.561316],
+        [47.185647, 27.561307],
+        [47.185678, 27.561284],
+        [47.185752, 27.561227],
+        [47.185686, 27.561065],
+        [47.185674, 27.560933],
+        [47.185774, 27.56081],
+        [47.185843, 27.560735],
+        [47.185881, 27.560694],
+        [47.186033, 27.560537],
+        [47.186109, 27.560459],
+        [47.186151, 27.560434],
+        [47.186261, 27.560367],
+        [47.186254, 27.560343],
+        [47.186395, 27.559923],
+        [47.186649, 27.559372],
+        [47.18655, 27.559124],
+        [47.186577, 27.559099],
+        [47.186626, 27.558618],
+        [47.186631, 27.558291],
+        [47.186536, 27.558018],
+        [47.186577, 27.557987],
+        [47.186538, 27.557855],
+        [47.186523, 27.557802],
+        [47.186508, 27.557752]
+      ]
+    },
+    {
+      "id": "la-pas",
+      "central": true,
+      "title": "Iașiul la pas",
+      "short": "Palat și cafea",
+      "art": "palace",
+      "icon": "coffee",
+      "minutes": 90,
+      "summary": "Palat → Ștefan cel Mare → Teatru → Jassyro",
+      "tip": "Dacă ți se face foame, Pepperoni Dog e aproape de teatru. Ocolul până la pizzerie nu intră în distanța de pe hartă.",
+      "extra": "Pepperoni Dog",
+      "sources": [
+        {
+          "title": "Iașul nostru",
+          "url": "https://www.iasulnostru.ro/p/5-cafenele-din-iasi-care-au-format"
+        },
+        {
+          "title": "Pepperoni Dog",
+          "url": "https://pepperonidog.ro/"
+        }
+      ],
+      "distance": 1105.7,
+      "duration": 888,
+      "steps": [
+        {
+          "title": "Palatul Culturii",
+          "pause": 10,
+          "text": "Pornește din Piața Palat, de la statuia lui Ștefan cel Mare. Privește înapoi spre turnul cu ceas înainte să treci strada.",
+          "place": "Grădina Publică Palas",
+          "point": [47.157851, 27.586586]
+        },
+        {
+          "title": "Pietonalul Ștefan cel Mare",
+          "short": "Ștefan cel Mare",
+          "pause": 20,
+          "text": "Mergi spre Mitropolie, pe lângă biserica Trei Ierarhi. Merită câteva minute să vezi piatra sculptată pe fațadă.",
+          "place": "stefan",
+          "point": [47.16122, 27.58372],
+          "meters": 528.2,
+          "seconds": 422.4
+        },
+        {
+          "title": "Esplanada Teatrului Național",
+          "short": "Teatrul Național",
+          "pause": 15,
+          "text": "Fă un mic ocol pe la fântână. De aici vezi fațada teatrului înainte să revii la bulevard.",
+          "place": "teatru",
+          "point": [47.162647, 27.583846],
+          "meters": 202.8,
+          "seconds": 162.1
+        },
+        {
+          "title": "Jassyro",
+          "pause": 30,
+          "text": "Încheie plimbarea cu o cafea pe bulevardul Ștefan cel Mare și Sfânt, la nr. 6.",
+          "place": "Jassyro Specialty Coffee",
+          "point": [47.164435, 27.581058],
+          "meters": 374.7,
+          "seconds": 303.5
+        }
+      ],
+      "path": [
+        [47.157851, 27.586586],
+        [47.157962, 27.586522],
+        [47.157991, 27.586532],
+        [47.158015, 27.586557],
+        [47.158212, 27.586439],
+        [47.1583, 27.586339],
+        [47.158326, 27.586423],
+        [47.158339, 27.586483],
+        [47.158342, 27.586599],
+        [47.158339, 27.586728],
+        [47.158563, 27.58689],
+        [47.158569, 27.58638],
+        [47.158609, 27.586341],
+        [47.15863, 27.586318],
+        [47.158648, 27.586303],
+        [47.158644, 27.586155],
+        [47.158702, 27.586007],
+        [47.158771, 27.585927],
+        [47.158814, 27.585928],
+        [47.158911, 27.58585],
+        [47.158996, 27.585784],
+        [47.159008, 27.585773],
+        [47.159071, 27.585718],
+        [47.159023, 27.585598],
+        [47.159713, 27.585004],
+        [47.159818, 27.584913],
+        [47.160095, 27.584681],
+        [47.160268, 27.584535],
+        [47.160962, 27.583957],
+        [47.161006, 27.583913],
+        [47.161219, 27.583717],
+        [47.161602, 27.583399],
+        [47.161659, 27.583519],
+        [47.161861, 27.583359],
+        [47.162046, 27.583202],
+        [47.162167, 27.5831],
+        [47.162255, 27.583236],
+        [47.162354, 27.583389],
+        [47.162457, 27.583549],
+        [47.162647, 27.583846],
+        [47.162457, 27.583549],
+        [47.162619, 27.583339],
+        [47.162385, 27.58297],
+        [47.162464, 27.582898],
+        [47.16257, 27.58281],
+        [47.162576, 27.582751],
+        [47.162591, 27.582709],
+        [47.162554, 27.582582],
+        [47.16316, 27.58207],
+        [47.163695, 27.581618],
+        [47.163783, 27.581544],
+        [47.163849, 27.581493],
+        [47.164016, 27.581364],
+        [47.164145, 27.581291],
+        [47.16423, 27.581233],
+        [47.164435, 27.581058]
+      ]
+    },
+    {
+      "id": "ciric",
+      "title": "Ieșim din agitație",
+      "short": "Lacul Ciric",
+      "art": "lake",
+      "icon": "water",
+      "minutes": 45,
+      "kids": true,
+      "summary": "Pe malul lacului Ciric, între două locuri de joacă",
+      "tip": "Dacă vă întoarceți pe aceeași alee, adăugați 6 minute. Alegeți o oră cu lumină, fiindcă o parte din drum nu e iluminată. Stați aproape de copii lângă apă.",
+      "sources": [
+        {
+          "title": "Destination Iași",
+          "url": "https://destinationiasi.ro/places/ciric-forest-and-leisure-park/"
+        },
+        {
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/way/220036781"
+        }
+      ],
+      "distance": 439.4,
+      "duration": 351.6,
+      "steps": [
+        {
+          "title": "Locul de joacă din nord",
+          "pause": 15,
+          "text": "Începeți pe aleea de lângă lac. Mergeți spre sud, cu apa în stânga.",
+          "place": "mal-ciric",
+          "point": [47.18241, 27.602608]
+        },
+        {
+          "title": "În dreptul pontonului",
+          "pause": 5,
+          "text": "Opriți-vă pe mal să priviți păsările de pe apă. Rămâneți pe alee.",
+          "point": [47.180899, 27.604358],
+          "meters": 237,
+          "seconds": 189.7
+        },
+        {
+          "title": "Locul de joacă din sud",
+          "pause": 20,
+          "text": "Faceți o pauză de joacă înainte să vă întoarceți pe același drum.",
+          "point": [47.17956, 27.605391],
+          "meters": 202.4,
+          "seconds": 161.9
+        }
+      ],
+      "path": [
+        [47.18241, 27.602608],
+        [47.182467, 27.602604],
+        [47.182508, 27.602614],
+        [47.182413, 27.602615],
+        [47.182325, 27.602695],
+        [47.181849, 27.603126],
+        [47.18152, 27.603429],
+        [47.181238, 27.603847],
+        [47.181073, 27.604095],
+        [47.180899, 27.604358],
+        [47.180829, 27.604244],
+        [47.180757, 27.604329],
+        [47.180835, 27.604439],
+        [47.180484, 27.604966],
+        [47.180173, 27.605275],
+        [47.179694, 27.605455],
+        [47.179565, 27.605387]
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "id": "stefan",
+      "aliases": ["Bulevardul Ștefan cel Mare și Sfânt"],
+      "label": "Pietonalul Ștefan cel Mare",
+      "art": "promenade",
+      "center": [47.16122, 27.58372],
+      "evidence": {
+        "pedestrianMeters": 433
+      },
+      "summary": "433 m de pietonal · Centru",
+      "note": "Pe bulevardul Ștefan cel Mare și Sfânt, între Trei Ierarhi și Mitropolie, caută detaliile sculptate în piatră. Spre teatru poți continua pe aleile din jurul fântânii.",
+      "shape": [
+        [47.1623918, 27.5827291],
+        [47.1621246, 27.5829524],
+        [47.1620316, 27.5830301],
+        [47.1617648, 27.5832594],
+        [47.1616019, 27.5833994],
+        [47.1612185, 27.5837167],
+        [47.1610056, 27.583913],
+        [47.160962, 27.5839565],
+        [47.160268, 27.584535],
+        [47.1600949, 27.584681],
+        [47.1598177, 27.5849126],
+        [47.1597128, 27.5850041],
+        [47.1590233, 27.5855975]
+      ],
+      "sources": [
+        {
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/way/239080143"
+        }
+      ]
+    },
+    {
+      "id": "lapusneanu",
+      "aliases": ["Strada Alexandru Lăpușneanu"],
+      "label": "Strada Lăpușneanu",
+      "art": "promenade",
+      "center": [47.16765, 27.5785],
+      "evidence": {
+        "pedestrianMeters": 350
+      },
+      "summary": "350 m de pietonal · Fundație",
+      "note": "Strada Alexandru Lăpușneanu leagă Fundația de Piața Unirii. Ia-o încet, pe lângă Muzeul Unirii, anticariate și cafenele.",
+      "shape": [
+        [47.1663154, 27.5797657],
+        [47.1663927, 27.5796601],
+        [47.166693, 27.5793645],
+        [47.1671101, 27.5789813],
+        [47.1673855, 27.5787302],
+        [47.1674603, 27.5786691],
+        [47.1676451, 27.5785041],
+        [47.1676769, 27.5784776],
+        [47.1679249, 27.5782922],
+        [47.1682457, 27.578038],
+        [47.1683774, 27.5779341],
+        [47.1686503, 27.5777373],
+        [47.1687691, 27.5776438],
+        [47.169032, 27.5774367]
+      ],
+      "sources": [
+        {
+          "title": "Destination Iași",
+          "url": "https://destinationiasi.ro/places/alexandru-lapusneanu-street/"
+        },
+        {
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/way/68722713"
+        }
+      ]
+    },
+    {
+      "id": "teatru",
+      "label": "Esplanada Teatrului Național",
+      "art": "square",
+      "center": [47.16264, 27.58384],
+      "evidence": {
+        "park": true
+      },
+      "summary": "Grădina din fața teatrului · Centru",
+      "note": "De pe pietonal, intră pe aleea care duce spre Teatrul Național „Vasile Alecsandri”. Oprește-te la fântână, cu fața spre coloanele teatrului.",
+      "shape": [
+        [47.1630572, 27.5841721],
+        [47.1630823, 27.5840956],
+        [47.162391, 27.5830199],
+        [47.16233, 27.5829887],
+        [47.1617954, 27.5834318],
+        [47.162539, 27.5847982],
+        [47.1628487, 27.5844476],
+        [47.1630572, 27.5841721]
+      ],
+      "sources": [
+        {
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/way/30823792"
+        }
+      ]
+    },
+    {
+      "id": "botanica",
+      "label": "Grădina Botanică",
+      "art": "greenhouse",
+      "center": [47.1865083, 27.5577518],
+      "evidence": {
+        "park": true
+      },
+      "kids": true,
+      "summary": "Dumbrava Roșie 7 · Copou",
+      "note": "La Grădina Botanică „Anastasie Fătu”, reperul marchează intrarea din Copou. Lasă cel puțin o oră pentru alei și verifică programul separat al serelor. Intrarea este cu bilet.",
+      "sources": [
+        {
+          "title": "Program și bilete · UAIC",
+          "url": "https://botanica.uaic.ro/"
+        },
+        {
+          "title": "Destination Iași",
+          "url": "https://destinationiasi.ro/places/anastasie-fatu-botanical-garden-2/"
+        },
+        {
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/node/12672889793"
+        }
+      ]
+    },
+    {
+      "id": "unirii",
+      "label": "Piața Unirii",
+      "art": "square",
+      "center": [47.1663, 27.5801],
+      "evidence": {
+        "squares": [
+          "Piața Unirii"
+        ]
+      },
+      "summary": "Statuia lui Cuza · Centru",
+      "note": "Pleacă de la statuia lui Alexandru Ioan Cuza spre Lăpușneanu. Pe laturile pieței trec tramvaie și mașini. Folosește trecerile marcate.",
+      "shape": [
+        [47.1667525, 27.5799666],
+        [47.1672087, 27.5802298],
+        [47.1672283, 27.5802411],
+        [47.1672166, 27.5802854],
+        [47.1677512, 27.5805914],
+        [47.1676986, 27.580721],
+        [47.1676435, 27.5809382],
+        [47.1671558, 27.5806664],
+        [47.167122, 27.5806568],
+        [47.1671003, 27.5806507],
+        [47.1668785, 27.5805216],
+        [47.1668943, 27.5804637],
+        [47.1666294, 27.580307],
+        [47.1664893, 27.580822],
+        [47.1664821, 27.5808479],
+        [47.1663032, 27.5807416],
+        [47.1660117, 27.5805683],
+        [47.1660355, 27.5804824],
+        [47.1659946, 27.5804579],
+        [47.165778, 27.5803258],
+        [47.1657458, 27.5803062],
+        [47.1659464, 27.579566],
+        [47.1659988, 27.5795952],
+        [47.1663154, 27.5797657],
+        [47.1665431, 27.5798029],
+        [47.1667629, 27.5799287],
+        [47.1667525, 27.5799666]
+      ],
+      "sources": [
+        {
+          "title": "Destination Iași",
+          "url": "https://destinationiasi.ro/places/the-union-square/"
+        },
+        {
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/relation/3406975"
+        }
+      ]
+    },
+    {
+      "id": "mal-ciric",
+      "label": "Malul lacului Ciric",
+      "art": "lake",
+      "center": [47.180899, 27.604358],
+      "evidence": {
+        "footpathMeters": 439,
+        "waterfront": true,
+        "playgrounds": 2
+      },
+      "summary": "440 m pe mal · Ciric",
+      "note": "Între cele două locuri de joacă poți merge pe aleea de lângă lac. Alege orele cu lumină și stai aproape de copii la marginea apei.",
+      "shape": [
+        [47.18241, 27.602608],
+        [47.182467, 27.602604],
+        [47.182508, 27.602614],
+        [47.182413, 27.602615],
+        [47.182325, 27.602695],
+        [47.181849, 27.603126],
+        [47.18152, 27.603429],
+        [47.181238, 27.603847],
+        [47.181073, 27.604095],
+        [47.180899, 27.604358],
+        [47.180829, 27.604244],
+        [47.180757, 27.604329],
+        [47.180835, 27.604439],
+        [47.180484, 27.604966],
+        [47.180173, 27.605275],
+        [47.179694, 27.605455],
+        [47.179565, 27.605387]
+      ],
+      "sources": [
+        {
+          "title": "Destination Iași",
+          "url": "https://destinationiasi.ro/places/ciric-forest-and-leisure-park/"
+        },
+        {
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/way/220036781"
+        },
+        {
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/way/184624803"
+        }
+      ]
+    },
+    {
+      "id": "oancea",
+      "label": "Esplanada Oancea",
+      "art": "garden",
+      "center": [47.158775, 27.612736],
+      "evidence": {
+        "park": true,
+        "playgrounds": 1
+      },
+      "summary": "Plimbare de cartier · Tătărași",
+      "note": "Pentru o tură scurtă printre blocuri, începe pe esplanadă. Pe hartă apare un loc de joacă la circa 100 m de mijlocul ei.",
+      "shape": [
+        [47.1580652, 27.6127307],
+        [47.1580918, 27.6125447],
+        [47.1578536, 27.6124825],
+        [47.1578775, 27.6122787],
+        [47.1579341, 27.6122958],
+        [47.1582207, 27.6123745],
+        [47.1584229, 27.6125075],
+        [47.1593137, 27.6128115],
+        [47.1594328, 27.612871],
+        [47.1595254, 27.6129036],
+        [47.1595345, 27.6129809],
+        [47.1599872, 27.6130311],
+        [47.1599413, 27.6133488],
+        [47.1593579, 27.6131456],
+        [47.1580652, 27.6127307]
+      ],
+      "sources": [
+        {
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/way/42725587"
+        },
+        {
+          "title": "Loc de joacă",
+          "url": "https://www.openstreetmap.org/way/1000905440"
+        }
+      ]
+    },
+    {
+      "id": "voievozilor",
+      "label": "Piața Voievozilor",
+      "art": "square",
+      "center": [47.162346, 27.563028],
+      "evidence": {
+        "park": true,
+        "playgrounds": 2,
+        "squares": [
+          "Piața Voievozilor"
+        ]
+      },
+      "summary": "Alexandru cel Bun",
+      "note": "Piața din cartierul Alexandru cel Bun are alei printre spații verzi. La mai puțin de 200 m apar două locuri de joacă. Parcul Voievozilor de la Fundație se află în alt cartier.",
+      "shape": [
+        [47.1633325, 27.5605351],
+        [47.1620775, 27.5628899],
+        [47.16322, 27.5640857],
+        [47.163066, 27.5644222],
+        [47.1623911, 27.5637082],
+        [47.1619372, 27.563228],
+        [47.1608678, 27.5655864],
+        [47.1606088, 27.5653094],
+        [47.161902, 27.5627401],
+        [47.1630703, 27.560268],
+        [47.1633325, 27.5605351]
+      ],
+      "sources": [
+        {
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/way/205032682"
+        },
+        {
+          "title": "Loc de joacă",
+          "url": "https://www.openstreetmap.org/way/204721548"
+        }
+      ]
+    },
+    {
+      "id": "ciurchi",
+      "label": "Parcul Ciurchi",
+      "art": "park",
+      "center": [47.15391, 27.619709],
+      "evidence": {
+        "park": true
+      },
+      "summary": "Alei de cartier · Tătărași",
+      "note": "Pe strada Ciurchi găsești o alternativă la parcurile din Copou. Începe cu aleile apropiate de stradă și verifică la intrare ce porțiuni sunt deschise.",
+      "shape": [
+        [47.1547771, 27.6173909],
+        [47.1548474, 27.6171836],
+        [47.154872, 27.6171158],
+        [47.1550156, 27.6167214],
+        [47.1548515, 27.616687],
+        [47.1547356, 27.6166846],
+        [47.1545411, 27.6166757],
+        [47.154471, 27.6166736],
+        [47.1538775, 27.616768],
+        [47.1538441, 27.6167691],
+        [47.1538369, 27.6168329],
+        [47.1537874, 27.6171603],
+        [47.1536932, 27.617223],
+        [47.1534355, 27.6180354],
+        [47.1533634, 27.6181902],
+        [47.1532726, 27.6182065],
+        [47.1532513, 27.6182051],
+        [47.1532141, 27.6184412],
+        [47.153165, 27.6187535],
+        [47.1532291, 27.618776],
+        [47.1531647, 27.6189923],
+        [47.1532261, 27.6194317],
+        [47.1532374, 27.6194595],
+        [47.1532456, 27.6195024],
+        [47.1532613, 27.6196147],
+        [47.1532536, 27.6198846],
+        [47.1532506, 27.6199641],
+        [47.153248, 27.6200947],
+        [47.1532864, 27.6201021],
+        [47.1532826, 27.6202719],
+        [47.1532605, 27.6207577],
+        [47.1532132, 27.6213165],
+        [47.1532542, 27.6213254],
+        [47.1532283, 27.621607],
+        [47.1534175, 27.6218933],
+        [47.1536059, 27.6222101],
+        [47.1536565, 27.6223048],
+        [47.1537421, 27.6225241],
+        [47.153795, 27.6227689],
+        [47.1537793, 27.6228698],
+        [47.1536936, 27.6229708],
+        [47.1535906, 27.6230187],
+        [47.1535988, 27.6230828],
+        [47.1537917, 27.6230449],
+        [47.1539121, 27.6230212],
+        [47.1543341, 27.6229014],
+        [47.1548659, 27.6228082],
+        [47.1547323, 27.6221204],
+        [47.1547952, 27.622098],
+        [47.1546327, 27.6211108],
+        [47.1546139, 27.6209695],
+        [47.1544553, 27.6199675],
+        [47.1544461, 27.6198666],
+        [47.1544275, 27.6194316],
+        [47.1544277, 27.6193066],
+        [47.1544279, 27.6191092],
+        [47.1544489, 27.6187719],
+        [47.1545266, 27.6183216],
+        [47.1546335, 27.6178232],
+        [47.1547771, 27.6173909]
+      ],
+      "sources": [
+        {
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/way/43624160"
+        }
+      ]
+    }
+  ]
+}

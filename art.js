@@ -162,7 +162,60 @@ const Art = (() => {
       path('M0 65Q30 38 60 59T110 40V110H0Z', leaf) +
       box(0, 74, 110, 36, '#9fb75b') +
       path('M20 110 57 70 68 70 90 110Z', '#ffe0a6');
-    if (kind === 'cafe' || kind === 'food') {
+    if (kind === 'gelato') {
+      body =
+        box(0, 0, 110, 110, '#ffdea9') +
+        sun(55, 58, 43, '#ffb178') +
+        times(
+          9,
+          (i) => box(13 * i, 0, 13, 11, i % 2 ? paper : red) + sun(13 * i + 6.5, 11, 6.5, i % 2 ? paper : red)
+        ) +
+        path('M33 53H77L55 103Z', '#c16c36') +
+        path('M36 58H73L55 102Z', '#f8b549') +
+        line('M39 64l20 24m-15-30 20 24m-10-24 14 15m-4-15-18 20m24-16-20 23m5-27-13 13', '#b06931', 1.5) +
+        sun(42, 49, 15, jade) +
+        sun(68, 49, 15, '#d94c43') +
+        sun(56, 35, 16, paper) +
+        sun(42, 46, 15, '#8ebc67') +
+        sun(67, 46, 15, '#f57868') +
+        path('M28 52Q29 31 45 34C49 35 50 42 46 46Q39 40 28 52', '#aed771') +
+        path('M52 50Q54 28 68 31Q80 32 80 41Q63 35 52 50', '#ffaca1') +
+        box(33, 58, 44, 5, '#b56331') +
+        line('M43 40l-4 3m9 6-2 2m25-6 2 2m-13 4-2 2M54 23l-2 3m13 0-2 2', paper, 2) +
+        sun(55, 22, 6, '#a62626') +
+        line('M55 22q-1-8 7-11', pine, 1.8);
+    } else if (kind === 'greenhouse') {
+      body +=
+        tree(17, 70, 1.2, jade) +
+        tree(92, 75, 1.15, jade, true) +
+        box(11, 54, 88, 24, roof) +
+        times(8, (i) => box(13 + 11 * i, 56, 8, 19, '#9bccc0')) +
+        path('M30 78V54Q30 29 55 27Q80 29 80 54V78Z', '#e7f2ce') +
+        path('M33 78V54Q33 32 55 30Q77 32 77 54V78Z', '#6aaca8') +
+        line(
+          'M55 26V24M55 29C38 38 40 52 40 78M55 29C72 38 70 52 70 78M55 29V76M30 55H80M35 41H75',
+          paper,
+          2.1
+        ) +
+        path('M46 78V61Q55 48 64 61V78Z', pine) +
+        path('M0 64Q14 61 19 75Q37 66 40 85H0ZM110 66Q92 59 90 77Q75 71 72 86H110Z', jade) +
+        times(12, (i) => sun(i < 6 ? 6 + i * 5 : 49 + i * 5, 75 + ((i * 3) % 8), 2.3, i % 2 ? red : butter)) +
+        walker(54, 91, 0.83, red) +
+        walker(64, 92, 0.53, roof);
+    } else if (kind === 'lake') {
+      body +=
+        path('M0 49Q32 37 63 50T110 44V80H0Z', jade) +
+        times(14, (i) => tree(i * 9, 58, (i % 3) * 0.07 + 0.27, pine, true)) +
+        box(0, 56, 110, 54, sea) +
+        times(10, (i) => box((i * 47) % 88, 60 + i * 4, i % 2 ? 18 : 11, 1.4, i % 3 ? '#8ecfbe' : paper)) +
+        path('M56 69h36l-7 6H63Z', red) +
+        line('M56 69h36', paper, 2) +
+        tree(8, 81, 1.6, pine) +
+        tree(21, 80, 1.06, jade, true) +
+        path('M0 79Q27 75 55 109H0Z', leaf) +
+        path('M4 91 35 77H60L21 99Z', '#efa65b') +
+        line('M12 88l17 6M22 84l17 6M32 80l15 5M53 88V73M25 86V74M8 98V86M33 99V85', pine, 2);
+    } else if (kind === 'cafe' || kind === 'food') {
       body =
         box(0, 0, 110, 110, kind === 'food' ? '#f8c47e' : '#f6dfae') +
         box(10, 30, 90, 54, roof) +

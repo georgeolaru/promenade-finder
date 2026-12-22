@@ -136,6 +136,9 @@
       'map_to_area ->.parkareas;\n' +
       'way["highway"~"^(footway|path)$"](area.parkareas);\n' +
       'out tags geom;\n(\n' +
+      '  rel["type"="multipolygon"]["place"="square"]["name"]' +
+      inArea +
+      ';\n' +
       '  node["amenity"~"^(cafe|restaurant|bar|pub|ice_cream|biergarten|fast_food)$"]' +
       inArea +
       ';\n' +
@@ -333,7 +336,7 @@
       });
   }
 
-  const version = '261222a';
+  const version = '261222b';
   const BMKEY = 'pf_bookmarks_v1';
   const $panel = $('panel-content');
   const esc = escapeHtml;
@@ -358,6 +361,7 @@
   const distance = (a, b) => L.latLng(a).distanceTo(b);
   let stories = {},
     parentWalk = null,
+    parentRoute = null,
     listOffset = 0;
   const seasideNotes = [
     'Plajă cu nisip, apă mică și porțiuni amenajate. Verifică starea sectorului în care vrei să mergi.',
@@ -374,8 +378,18 @@
     bakery: 'Brutărie',
     winery: 'Cramă',
     pizzeria: 'Pizzerie',
+    ice_cream: 'Gelaterie',
+    pastry: 'Cofetărie',
   };
-  const foodIcon = (t) => ({ cafe: 'coffee', bar: 'glass', winery: 'glass', bakery: 'bread' })[t] || 'food';
+  const foodIcon = (t) =>
+    ({
+      cafe: 'coffee',
+      bar: 'glass',
+      winery: 'glass',
+      bakery: 'bread',
+      pastry: 'bread',
+      ice_cream: 'gelato',
+    })[t] || 'food';
   const translations = {
     'Walkable area': 'Zonă de plimbare',
     'Waterfront / beach strip': 'Pe malul apei',
@@ -540,6 +554,41 @@
     if (!response.ok) throw Error('Datele nu sunt disponibile.');
     return response.json();
   }
+  function mergeAreas(loc, published) {
+    const included = (a) => Promenade.includeArea(a, loc.center);
+    const fresh = loc.result.areas.filter(included);
+    if (!loc.guide) return fresh;
+
+    // Refresh the matching geometry without changing published ids or dropping
+    // stops just because a live analysis only returns the top five clusters.
+    const areas = (published?.result.areas || []).filter(included).map((base) => {
+      const first = base.label.split(' · ')[0];
+      const index = fresh.findIndex(
+        (a) => a.label.split(' · ')[0] === first && distance(a.center, base.center) < 350
+      );
+      if (index < 0) return base;
+      return { ...fresh.splice(index, 1)[0], label: base.label };
+    });
+    for (const extra of loc.guide.areas) {
+      const names = [extra.label, ...(extra.aliases || [])].map(fold);
+      const same = (a) =>
+        names.includes(fold(a.label.split(' · ')[0])) && distance(a.center, extra.center) < 350;
+      const kind = extra.evidence.park ? 'park' : extra.evidence.squares ? 'square' : 'path';
+      const area = {
+        ...extra,
+        names: [extra.label],
+        hull: [],
+        evidence: { squares: [], ...extra.evidence },
+        highlightWays: extra.shape ? [{ kind, coords: extra.shape }] : [],
+      };
+      const index = areas.findIndex(same);
+      if (index < 0) areas.push(area);
+      else areas[index] = area;
+      const duplicate = fresh.findIndex(same);
+      if (duplicate >= 0) fresh.splice(duplicate, 1);
+    }
+    return areas.concat(fresh);
+  }
   async function load(query, refresh, signal) {
     const row = match(query);
     query = row?.query || query;
@@ -548,11 +597,12 @@
     const previous = trip.find((l) => l.key === key);
     if (!refresh && previous) return previous;
     const history = read(HKEY).find((h) => h?.result && fold(h.q) === fold(query));
-    let data, gems;
+    let data, gems, guide;
     if (slug) {
-      [data, gems] = await Promise.all([
+      [data, gems, guide] = await Promise.all([
         dataset('walk/' + slug, signal).catch(() => null),
         dataset('gems/' + slug, signal).catch(() => null),
+        row.guide ? dataset('walk/' + row.guide, signal).catch(() => previous?.guide) : null,
       ]);
       signal.throwIfAborted();
     }
@@ -579,66 +629,75 @@
       label: row?.label || shortName(data.place),
       country: row?.country || data.place.display_name.split(',').pop().trim(),
       center: [+data.place.lat, +data.place.lon],
+      guide,
       gems: gems?.unresearched ? null : (gems?.places ?? previous?.gems ?? null),
     };
-    // Keep curated notes even after live geometry is refreshed.
-    loc.walks = data.result.areas
-      .filter((a) => Promenade.includeArea(a, loc.center))
-      .map((area, i) => {
-        const curated = published?.result.areas.find((a) => a.note && distance(a.center, area.center) < 200);
-        if (curated && slug === 'nea-potidea-greece') {
-          area = {
-            ...area,
-            note: seasideNotes[published.result.areas.indexOf(curated)] || curated.note,
-            sources: curated.sources,
-            alert:
-              curated.alert &&
-              '7 august 2026 · Un vizitator a semnalat alge uscate, gunoi și scaieți pe porțiunile libere. Au existat sesizări și în 2024–2025. Verifică starea actuală a plajei.',
-          };
-        }
-        const { evidence: e } = area;
-        const length = e.pedestrianMeters + e.parkPathMeters + e.footpathMeters;
-        const label = (curated?.label || translations[area.label] || area.label).replace(
-          /^Parcare · | · Parcare$/g,
-          ''
-        );
-        const ia = slug === 'iasi-romania';
-        const title =
-          ia && label.startsWith('Esplanada Nicolina')
-            ? 'Esplanada Nicolina'
-            : label.split(' · ')[0].replace(/^Ștrandul Tineretului Piatra-Neamț$/, 'Ștrandul Tineretului');
-        const art =
-          ia && /Palas/.test(label)
-            ? 'palace'
-            : ia && /Nicolina/.test(label)
-              ? 'promenade'
-              : /Ștrand/.test(title)
-                ? 'sea'
-                : /^Piața/.test(title)
-                  ? 'square'
-                  : e.waterfront
-                    ? 'sea'
-                    : e.squares.length
-                      ? 'square'
-                      : e.playgrounds
-                        ? 'garden'
-                        : e.park
-                          ? 'park'
-                          : 'promenade';
-        return {
-          id: 'w' + i,
-          kind: 'walk',
-          label,
-          title,
-          art,
-          point: area.center,
-          rank: i + 1,
-          area,
-          e,
-          length,
-          kids: length >= 300 && (e.playgrounds || e.furniture >= 5 || (e.park && length >= 500)),
+    const areas = mergeAreas(loc, published);
+    loc.walks = areas.map((area, i) => {
+      const curated = published?.result.areas.find((a) => a.note && distance(a.center, area.center) < 200);
+      if (curated && slug === 'nea-potidea-greece') {
+        area = {
+          ...area,
+          note: seasideNotes[published.result.areas.indexOf(curated)] || curated.note,
+          sources: curated.sources,
+          alert:
+            curated.alert &&
+            '7 august 2026 · Un vizitator a semnalat alge uscate, gunoi și scaieți pe porțiunile libere. Au existat sesizări și în 2024–2025. Verifică starea actuală a plajei.',
         };
-      });
+      }
+      const { evidence: e } = area;
+      const length = (e.pedestrianMeters || 0) + (e.parkPathMeters || 0) + (e.footpathMeters || 0);
+      const label = (curated?.label || translations[area.label] || area.label).replace(
+        /^Parcare · | · Parcare$/g,
+        ''
+      );
+      const ia = slug === 'iasi-romania';
+      const title =
+        ia && label.startsWith('Esplanada Nicolina')
+          ? 'Esplanada Nicolina'
+          : label.split(' · ')[0].replace(/^Ștrandul Tineretului Piatra-Neamț$/, 'Ștrandul Tineretului');
+      const art =
+        ia && /Palas/.test(label)
+          ? 'palace'
+          : ia && /Nicolina/.test(label)
+            ? 'promenade'
+            : /Ștrand/.test(title)
+              ? 'sea'
+              : /^Piața/.test(title)
+                ? 'square'
+                : e.waterfront
+                  ? 'sea'
+                  : e.squares.length
+                    ? 'square'
+                    : e.playgrounds
+                      ? 'garden'
+                      : e.park
+                        ? 'park'
+                        : 'promenade';
+      return {
+        id: area.id || 'w' + i,
+        kind: 'walk',
+        label,
+        title,
+        art: area.art || art,
+        point: area.center,
+        rank: i + 1,
+        area,
+        e,
+        length,
+        kids:
+          area.kids ||
+          e.playgrounds > 0 ||
+          (length >= 300 && (e.furniture >= 5 || (e.park && length >= 500))),
+      };
+    });
+    loc.routes = (guide?.routes || []).map((r, i) => ({
+      ...r,
+      kind: 'route',
+      label: r.title,
+      rank: i + 1,
+      point: r.steps[0].point,
+    }));
     prepareFood(loc);
     return loc;
   }
@@ -655,7 +714,7 @@
         label: p.name,
         point,
         cafe,
-        art: cafe ? 'cafe' : 'food',
+        art: p.type === 'ice_cream' ? 'gelato' : cafe ? 'cafe' : 'food',
       };
     });
     for (const w of loc.walks) {
@@ -667,12 +726,28 @@
     }
   }
   function all(loc = current) {
-    return [...loc.walks, ...loc.food];
+    return [...loc.walks, ...loc.food, ...loc.routes];
+  }
+  function listFor(view) {
+    return view === 'route' ? current.routes : view === 'walk' ? current.walks : current.food;
+  }
+  function relatedPlace(name) {
+    return name && [...current.walks, ...current.food].find((w) => w.id === name || w.title === name);
+  }
+  function onRoute(r, w) {
+    return relatedPlace(r.extra) === w || r.steps.some((step) => relatedPlace(step.place) === w);
   }
   function criteria() {
+    if (tab === 'route')
+      return [
+        ['timer', 'Sub o oră', (r) => r.minutes < 60],
+        ['play', 'Cu joacă', (r) => r.kids],
+        ['city', 'În centru', (r) => r.central],
+      ];
     return tab === 'walk'
       ? [
           ['play', 'Loc de joacă', (w) => w.e.playgrounds > 0],
+          ['walk', 'Pietonale', (w) => w.e.pedestrianMeters >= 300],
           ['coffee', 'Cafea aproape', (w) => w.nearby.some((x) => x.g.cafe)],
           ['park', 'În parc', (w) => w.e.park],
           ['water', 'Pe mal', (w) => w.e.waterfront],
@@ -680,12 +755,13 @@
         ]
       : [
           ['coffee', 'Cafenele', (g) => g.cafe],
+          ['gelato', 'Dulce', (g) => ['ice_cream', 'pastry'].includes(g.p.type)],
           ['food', 'De mâncat', (g) => !g.cafe && g.p.type !== 'bar'],
           ['pin', 'Pe hartă', (g) => g.point],
         ];
   }
   function items() {
-    const list = tab === 'walk' ? current.walks : current.food;
+    const list = listFor(tab);
     const test = criteria().find((c) => c[0] === filter)?.[2];
     return test ? list.filter(test) : list;
   }
@@ -694,9 +770,10 @@
     u.search = '';
     if (trip.length) u.searchParams.set('p', trip.map((l) => l.query).join('|'));
     if (trip.length > 1) u.searchParams.set('city', trip.indexOf(current));
-    if (tab === 'eat') u.searchParams.set('view', 'eat');
+    if (tab === 'eat' || (tab === 'walk' && current?.routes.length) || (tab === 'route' && trip.length > 1))
+      u.searchParams.set('view', tab);
     if (selected) u.searchParams.set('item', selected.id);
-    if (parentWalk) u.searchParams.set('from', parentWalk.id);
+    if (parentWalk || parentRoute) u.searchParams.set('from', (parentWalk || parentRoute).id);
     history.replaceState(null, '', u);
   }
   function stop() {
@@ -761,20 +838,29 @@
     mode = 'guide';
     selected = id ? all().find((w) => w.id === id) : null;
     if (selected?.p && from) parentWalk = loc.walks.find((w) => w.id === from);
-    tab =
-      selected?.kind || (view === 'eat' || (!view && !loc.walks.length && loc.food.length) ? 'eat' : 'walk');
-    layers[tab] = true;
+    parentRoute = selected && from ? loc.routes.find((r) => r.id === from && onRoute(r, selected)) : null;
+    const preferred =
+      view === 'walk' || view === 'eat'
+        ? view
+        : loc.routes.length && (trip.length === 1 || view === 'route')
+          ? 'route'
+          : !loc.walks.length && loc.food.length
+            ? 'eat'
+            : 'walk';
+    tab = selected?.kind || preferred;
+    if (tab !== 'route') layers[tab] = true;
     sheet('half');
     render();
     updateUrl();
   }
   function choose(item) {
     if (!selected) listOffset = $panel.scrollTop;
+    parentRoute = selected?.kind === 'route' && onRoute(selected, item) ? selected : null;
     parentWalk = selected?.area && item.p ? selected : null;
     if (item.kind !== tab) filter = '';
     selected = item;
     tab = item.kind;
-    layers[tab] = true;
+    if (tab !== 'route') layers[tab] = true;
     mode = 'guide';
     if (!items().includes(item)) filter = '';
     sheet('half');
@@ -783,7 +869,11 @@
   }
   function back() {
     if (mode !== 'guide' && current) mode = 'guide';
-    else if (parentWalk) {
+    else if (parentRoute) {
+      selected = parentRoute;
+      parentRoute = null;
+      tab = 'route';
+    } else if (parentWalk) {
       selected = parentWalk;
       parentWalk = null;
       tab = 'walk';
@@ -856,6 +946,7 @@
     el.textContent = bookmarks.length;
   }
   function facts(w) {
+    if (w.area.summary) return w.area.summary;
     const e = w.e,
       facts = [];
     if (w.area.previewType) facts.push(w.area.previewType);
@@ -868,6 +959,7 @@
   }
   function tags(w) {
     let info = [];
+    if (w.area.id && w.e.pedestrianMeters) info.push(['walk', 'Pietonal']);
     if (w.e.playgrounds) info.push(['play', 'Loc de joacă']);
     if (w.e.waterfront) info.push(['water', 'Pe mal']);
     if (w.e.park) info.push(['park', 'Parc']);
@@ -879,7 +971,20 @@
       .map(([id, label]) => `<span class="tag ${id}">${icon(id)}${label}</span>`)
       .join('');
   }
+  const durationText = (mins) =>
+    [Math.floor(mins / 60) ? Math.floor(mins / 60) + ' h' : '', mins % 60 ? (mins % 60) + ' min' : '']
+      .filter(Boolean)
+      .join(' ');
+  const walkTime = (seconds) => Math.max(1, Math.round(seconds / 60)) + ' min';
+  const routeDistance = (n) => meters(Math.round(n / 10) * 10);
   function card(w) {
+    if (w.kind === 'route')
+      return `<article class="row outing ${w.art}" data-id="${w.id}">
+      <button class="result" data-action="choose" data-item="${w.id}">
+        <span class="pic">${Art.thumb(w.art)}<span class="number">${icon(w.icon)}</span></span>
+        <span class="words"><strong>${esc(w.title)}</strong><span class="meta">${esc(w.summary)}</span>
+        <span class="tags"><span class="tag">${icon('timer')}${durationText(w.minutes)} cu pauze</span><span class="tag walk">${icon('walk')}${routeDistance(w.distance)}</span></span></span>
+      </button>${saveButton(w)}</article>`;
     const walk = w.kind === 'walk';
     const meta = walk ? facts(w) : foodTypes[w.p.type] || 'Local';
     const sub = walk
@@ -922,12 +1027,13 @@
   }
   function cityGuide() {
     const l = current;
-    const options = tab === 'walk' ? l.walks : l.food;
+    const options = listFor(tab);
     const valid = criteria().filter(([, , fn]) => options.some(fn) && !options.every(fn));
     const filters = valid.length
-      ? `<div class="chips">${chip('filter', '', 'Toate', !filter)}${valid.map(([id, text]) => chip('filter', id, text, filter === id, id)).join('')}</div>`
+      ? `<div class="chips ${tab === 'route' ? 'route-filters' : ''}">${chip('filter', '', 'Toate', !filter)}${valid.map(([id, text]) => chip('filter', id, text, filter === id, id)).join('')}</div>`
       : '';
-    const tabs = `<div class="tabs">
+    const tabs = `<div class="tabs ${l.routes.length ? 'with-routes' : ''}">
+      ${l.routes.length ? `<button class="inline" data-action="tab" data-value="route" aria-pressed="${tab === 'route'}">${icon('route')}Ieșiri <b>${l.routes.length}</b></button>` : ''}
       <button class="inline" data-action="tab" data-value="walk" aria-pressed="${tab === 'walk'}">${icon('walk')}Plimbări <b>${l.walks.length}</b></button>
       <button class="inline" data-action="tab" data-value="eat" aria-pressed="${tab === 'eat'}">${icon('coffee')}Localuri <b>${l.food.length}</b></button>
       </div>`;
@@ -948,21 +1054,25 @@
           ));
     const stamp = l.ts || l.osmDate || l.generatedAt;
     const note =
-      (l.coverageKm
-        ? 'Centrul localității, pe o rază de ' + meters(l.coverageKm * 1000) + '. '
-        : l.clamped
-          ? 'Zona centrală, pe o lățime de circa 10 km. '
-          : '') + (stamp ? 'Analiză din ' + date(stamp) + '.' : '');
+      tab === 'route'
+        ? 'Timpul include pauzele. Distanța e pentru un singur sens. Trasee pietonale calculate cu OSRM pe date OpenStreetMap.'
+        : (l.coverageKm
+            ? 'Centrul localității, pe o rază de ' + meters(l.coverageKm * 1000) + '. '
+            : l.clamped
+              ? 'Zona centrală, pe o lățime de circa 10 km. '
+              : '') +
+          (stamp ? 'Analiză din ' + date(stamp) + '.' : '') +
+          (l.guide ? ' Ghid actualizat pe ' + date(l.guide.updated) + '.' : '');
     return (
       cityHead() +
       tabs +
       filters +
       `<div class="results">
-      ${tab === 'eat' ? '<p class="note">Cafenele și restaurante unde proprietarii se implică direct. Verifică sursele în fiecare fișă.</p>' : ''}
+      ${tab === 'eat' ? '<p class="note">Localuri alese pentru implicarea proprietarilor. Găsești povestea și sursele în fiecare fișă.</p>' : ''}
       ${tab === 'walk' && l.result.status === 'preview' ? '<p class="note">Rezultate preliminare din OpenFreeMap. Numărăm localurile la 180 m de reper. <button data-action="refresh">Cere analiza completă</button></p>' : ''}
       ${tab === 'walk' && l.result.status === 'weak' ? '<p class="note">Zone mici de plimbare. Verifică accesul înainte de drum.</p>' : ''}
       ${content}</div><footer><p>${note}</p>
-      <button data-action="refresh" class="inline">${icon('retry')}Reanalizează</button>
+      ${tab === 'route' ? '' : `<button data-action="refresh" class="inline">${icon('retry')}Reanalizează</button>`}
       <button data-action="share" class="inline">${icon('share')}Distribuie</button>
       <button data-action="add" class="inline">${icon('plus')}Oprire</button></footer>`
     );
@@ -973,8 +1083,8 @@
   function links(w) {
     const ll = w.point?.map((x) => x.toFixed(6)).join(',');
     const name = encodeURIComponent(w.title + ', ' + current.label);
-    const q = w.p ? name : ll;
-    const apple = w.p ? '?q=' + name : '?ll=' + ll + '&q=' + name;
+    const q = ll && !w.p?.approx ? ll : name;
+    const apple = !ll || w.p?.approx ? '?q=' + name : '?ll=' + ll + '&q=' + name;
     return `<div class="links">
       ${external('https://www.google.com/maps/search/?api=1&query=' + q, 'Google Maps', 'primary')}
       ${external('https://maps.apple.com/' + apple, 'Apple Maps')}
@@ -1005,7 +1115,45 @@
       .map((s) => external(s.url, s.title || 'Sursă'))
       .join(' ');
   }
+  function detailHead(w) {
+    return `<header class="subbar"><button class="inline" data-action="back">${icon('back')}${esc(parentRoute?.title || parentWalk?.title || current.label)}</button>
+        ${control('share', 'Distribuie', 'share')}${saveButton(w)}</header>`;
+  }
+  function routeDetail(r) {
+    const points = r.steps.map((step) => step.point.join(','));
+    const dir = 'https://www.google.com/maps/dir/?api=1&travelmode=walking&';
+    const directions =
+      dir +
+      new URLSearchParams({
+        origin: points[0],
+        destination: points.at(-1),
+        waypoints: points.slice(1, -1).join('|'),
+      });
+    const extra = relatedPlace(r.extra);
+    return `<div class="detail itinerary ${r.art}">${detailHead(r)}
+      <div class="feature"><span class="pic">${Art.thumb(r.art)}</span><div><h2>${esc(r.title)}</h2>
+      <p class="meta">${durationText(r.minutes)} cu pauze · ${r.steps.length} opriri</p></div></div>
+      <div class="walk-summary">${icon('walk')}${routeDistance(r.distance)} la dus <span>·</span> ${walkTime(r.duration)} de mers</div>
+      <div class="links">${external(directions, 'Google Maps', 'primary')}${external(dir + 'destination=' + points[0], 'Până la start')}</div>
+      <ol class="timeline">${r.steps
+        .map((step, i) => {
+          const place = relatedPlace(step.place);
+          return `<li>
+        ${i ? `<span class="leg">${icon('walk')}${routeDistance(step.meters)} · ${walkTime(step.seconds)}</span>` : ''}
+        <button data-action="step" data-value="${i}" aria-pressed="false" title="Arată pe hartă"><b>${i + 1}</b>${esc(step.title)}${icon('pin')}</button>
+        <p>${esc(step.text)}</p>
+        <div class="pause">${icon('timer')}${durationText(step.pause)} aici ${place ? `<button class="place-link" data-action="choose" data-item="${place.id}">${place.p ? 'Despre local' : 'Despre zonă'} ${icon('right')}</button>` : ''}</div></li>`;
+        })
+        .join('')}</ol>
+      <div class="tip"><strong>De știut înainte de plecare</strong><p>${esc(r.tip)}</p>
+        ${extra ? `<button class="place-link" data-action="choose" data-item="${extra.id}">${esc(extra.title)} ${icon('right')}</button>` : ''}
+        ${sources(r.sources)}</div>
+      <p class="muted">Pauzele sunt sugestii. Timpii de mers sunt estimați pentru un adult și rotunjiți la minut. Google Maps recalculează drumul între opriri. Verifică programul și accesul înainte de plecare.</p>
+      <p class="muted">Traseu calculat cu ${external('https://routing.openstreetmap.de/', 'OSRM · FOSSGIS')} pe date ${external('https://www.openstreetmap.org/copyright', '© OpenStreetMap')}.</p>
+    </div>`;
+  }
   function detail() {
+    if (selected.kind === 'route') return routeDetail(selected);
     const w = selected,
       { area, p, e } = w;
     const intro = area ? facts(w) : foodTypes[p.type] || 'Local';
@@ -1022,21 +1170,36 @@
         ].filter(Boolean)
       : [];
     return `<div class="detail">
-      <header class="subbar"><button class="inline" data-action="back">${icon('back')}${esc(parentWalk?.title || current.label)}</button>
-        ${control('share', 'Distribuie', 'share')}${saveButton(w)}</header>
+      ${detailHead(w)}
       <div class="feature"><span class="pic">${Art.thumb(w.art)}</span><div><h2>${esc(w.label)}</h2>
       <p class="meta">${esc(intro)}</p></div></div>
       ${p ? `<p>${esc(p.area || '')} · ${!w.point ? 'Fără poziție confirmată' : p.approx ? 'Poziție aproximativă' : 'Localizat pe hartă'}</p>` : tags(w)}
       ${area?.alert ? `<p class="alert">${esc(area.alert)}</p>` : ''}
       ${p && !w.point ? '<button data-action="locateFood" class="inline lookup">' + icon('pin') + 'Caută acest local pe hartă</button>' : ''}
       ${links(w)}
+      ${
+        !parentRoute
+          ? current.routes
+              .filter((r) => onRoute(r, w))
+              .map(
+                (r) =>
+                  `<button class="linkrow" data-action="choose" data-item="${r.id}">${icon('route')}<strong>${esc(r.title)}</strong><small>${durationText(r.minutes)}</small>${icon('right')}</button>`
+              )
+              .join('')
+          : ''
+      }
       ${parentWalk && w.point && !p.approx ? pairDirections(parentWalk, w) : ''}
       ${
         area
           ? `<h3>Despre zonă</h3>
         ${area.note ? `<p>${esc(area.note)}</p>` : ''}
+        ${area.highlightWays
+          .filter((way) => way.kind === 'pedestrian' && way.name && !w.label.includes(way.name))
+          .slice(0, 2)
+          .map((way) => `<p>${icon('walk')} ${esc(way.name)}</p>`)
+          .join('')}
         ${notes.length ? `<ul>${notes.map((n) => '<li>' + esc(n) + '</li>').join('')}</ul>` : ''}
-        <p class="muted">${area.previewType ? 'Reper preliminar din OpenFreeMap.' : 'Lungimile sunt însumate pentru întreaga zonă.'} Verifică accesul și traficul la fața locului.</p>
+        <p class="muted">${area.previewType ? 'Reper preliminar din OpenFreeMap.' : area.note ? '' : 'Lungimile sunt însumate pentru întreaga zonă.'} Verifică accesul și traficul la fața locului.</p>
         ${sources(area.sources)}
         ${
           w.nearby.length
@@ -1089,7 +1252,7 @@
           .join('') ||
           empty(
             'Păstrează o idee de plimbare',
-            'Apasă semnul de carte de lângă o plimbare sau un local. Le vei găsi aici, pe acest dispozitiv.',
+            'Apasă semnul de carte de lângă o ieșire, o plimbare sau un local. Le vei găsi aici, pe acest dispozitiv.',
             '<button class="primary" data-action="browse">Explorează locuri</button>'
           ))
       );
@@ -1144,6 +1307,46 @@
     pin.getElement()?.setAttribute('aria-label', title);
     return pin;
   }
+  function focusStep(i, fromMap = false) {
+    const buttons = $panel.querySelectorAll('[data-action="step"]');
+    const button = buttons[i];
+    if (!button) return;
+    if (document.body.dataset.sheet === 'list' || (fromMap && document.body.dataset.sheet === 'map'))
+      sheet('half');
+    buttons.forEach((el) => el.setAttribute('aria-pressed', el === button));
+    for (const [pin, { w }] of pins) pin.getElement().classList.toggle('active', w.rank === i + 1);
+    map.invalidateSize({ pan: false });
+    map.setView(selected.steps[i].point, Math.max(map.getZoom(), 17));
+    if (fromMap || isMobile()) button.scrollIntoView({ block: 'center' });
+  }
+  function drawRoute(r) {
+    const active = r === selected;
+    const open = () => choose(r);
+    const style = { interactive: !active, bubblingMouseEvents: false, opacity: 1, lineCap: 'round' };
+    L.polyline(r.path, { ...style, color: '#fffdf8', weight: active ? 10 : 7 })
+      .addTo(marks)
+      .on('click', open);
+    const line = L.polyline(r.path, { ...style, className: 'route-line ' + r.art, weight: active ? 6 : 4 })
+      .addTo(marks)
+      .on('click', open);
+    const stops = active ? r.steps.map((step, i) => ({ ...step, kind: 'step', rank: i + 1 })) : [r];
+    for (const w of stops) {
+      const label = ((w.kind === 'route' || isMobile()) && w.short) || w.title;
+      const title = active ? w.rank + '. ' + w.title : w.title;
+      const pin = marker(
+        w.point,
+        `<i>${active ? w.rank : icon(r.icon)}</i><span class="pin-label">${esc(label)}</span>`,
+        'route ' + r.art + (active ? ' step' : ''),
+        active ? () => focusStep(w.rank - 1, true) : open,
+        title
+      );
+      pins.set(pin, { w, l: current, line });
+      if (!active) {
+        pin.on('mouseover', () => hover(w, current, true));
+        pin.on('mouseout', () => hover(w, current, false));
+      }
+    }
+  }
   function drawItem(w, l) {
     const walk = w.kind === 'walk';
     if (!w.point || !layers[w.kind]) return;
@@ -1185,7 +1388,10 @@
     if (l !== current) return;
     $panel.querySelector('[data-id="' + w.id + '"]')?.classList.toggle('hover', on);
     pins.forEach((value, pin) => {
-      if (value.w === w) pin.getElement().classList.toggle('hover', on);
+      if (value.w === w) {
+        pin.getElement().classList.toggle('hover', on);
+        value.line?.setStyle({ weight: on ? 7 : 4 });
+      }
     });
   }
   function layoutLabels() {
@@ -1201,8 +1407,18 @@
     for (const [pin, { w }] of ordered) {
       const el = pin.getElement();
       const { x, y } = xy(pin);
-      const r = w.area ? (size.x < 380 ? 13 : 17) : 14;
-      const hidden = w !== selected && overlaps(x - r + 4, y - r + 4, (r - 4) * 2, (r - 4) * 2);
+      const r =
+        w.kind === 'step' && size.x < 375
+          ? 14
+          : w.kind === 'route' || w.kind === 'step'
+            ? 18
+            : w.area
+              ? size.x < 380
+                ? 13
+                : 17
+              : 14;
+      const hidden =
+        w !== selected && w.kind !== 'step' && overlaps(x - r + 4, y - r + 4, (r - 4) * 2, (r - 4) * 2);
       el.style.visibility = hidden ? 'hidden' : '';
       if (!hidden) used.push([x - r, y - r, x + r, y + r]);
     }
@@ -1221,7 +1437,7 @@
       const el = pin.getElement(),
         label = el.querySelector('.pin-label');
       el.classList.remove('labeled', 'left', 'top', 'below');
-      if (el.style.visibility === 'hidden' || (!w.area && w !== selected)) continue;
+      if (el.style.visibility === 'hidden' || (w.kind === 'eat' && w !== selected)) continue;
       const { x, y } = xy(pin),
         width = label.offsetWidth;
       const side = w.rank % 2 === 0 ? -1 : 1;
@@ -1247,10 +1463,34 @@
   }
   function fit(every = false) {
     map.invalidateSize({ pan: false });
-    if (mode === 'guide' && selected && !every) {
+    if (mode === 'guide' && tab === 'route') {
+      const positions = selected ? selected.path : items().flatMap((r) => r.path);
+      const small = isMobile(),
+        h = map.getSize().y;
+      const pad = small
+        ? Math.min(h * (selected ? 0.135 : 0.22), selected ? 48 : 62)
+        : Math.min(h * 0.15, 84);
+      const step = $panel.querySelector('[data-action="step"][aria-pressed="true"]');
+      if (step && !every) {
+        map.setView(selected.steps[+step.dataset.value].point, Math.max(map.getZoom(), 17));
+        layoutLabels();
+        return;
+      }
+      if (step) {
+        step.setAttribute('aria-pressed', 'false');
+        for (const [pin] of pins) pin.getElement().classList.remove('active');
+      }
+      map.fitBounds(positions, {
+        paddingTopLeft: [small ? 45 : 100, pad],
+        paddingBottomRight: [small ? 72 : 100, pad + (small ? 8 : 0)],
+        maxZoom: selected ? 17.5 : 15,
+      });
+    } else if (mode === 'guide' && selected && !every) {
       if (selected.point) {
         if (parentWalk && !selected.p.approx)
           map.fitBounds([parentWalk.point, selected.point], { padding: [65, 70], maxZoom: 17 });
+        else if (selected.area?.shape?.length)
+          map.fitBounds(selected.area.shape, { padding: [50, 55], maxZoom: 17 });
         else if (selected.area?.hull.length > 2)
           map.fitBounds(selected.area.hull, { padding: [50, 55], maxZoom: 17 });
         else map.setView(selected.point, 16);
@@ -1318,13 +1558,17 @@
     map.closePopup();
     marks.clearLayers();
     pins.clear();
-    $('layers').hidden = mode !== 'guide';
+    $('layers').hidden = mode !== 'guide' || tab === 'route';
     for (const k of ['walk', 'eat']) {
       $('layer-' + k).setAttribute('aria-pressed', layers[k]);
       $('layer-' + k).disabled = !trip.some((l) => all(l).some((w) => w.kind === k && w.point));
     }
     if (mode === 'guide') {
-      for (const loc of trip) for (const w of all(loc)) drawItem(w, loc);
+      if (tab === 'route') {
+        for (const route of selected ? [selected] : items()) drawRoute(route);
+      } else {
+        for (const loc of trip) for (const w of [...loc.walks, ...loc.food]) drawItem(w, loc);
+      }
     } else if (mode === 'saved') {
       bookmarks.forEach((r, i) => {
         if (r.point)
@@ -1355,7 +1599,7 @@
       }
       if (!layers[key] && selected?.kind === key) {
         selected = null;
-        parentWalk = null;
+        parentWalk = parentRoute = null;
       }
       if (!layers[tab]) {
         tab = key === 'walk' ? 'eat' : 'walk';
@@ -1588,6 +1832,7 @@
     else notice('Locul nu mai apare în analiza curentă.');
   }
   const actions = {
+    step: (b) => focusStep(+b.dataset.value),
     choose: (b) => choose(all().find((w) => w.id === b.dataset.item)),
     save: (b) => toggleSaved(all().find((w) => w.id === b.dataset.item)),
     unsave: (b) => {
@@ -1612,7 +1857,7 @@
     tab: (b) => {
       filter = '';
       tab = b.dataset.value;
-      layers[tab] = true;
+      if (tab !== 'route') layers[tab] = true;
       render();
       updateUrl();
     },

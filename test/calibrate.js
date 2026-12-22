@@ -58,6 +58,7 @@ function buildQuery(place) {
     `map_to_area ->.parkareas;\n` +
     `way["highway"~"^(footway|path)$"](area.parkareas);\n` +
     `out tags geom;\n(\n` +
+    `  rel["type"="multipolygon"]["place"="square"]["name"]${inArea};\n` +
     `  node["amenity"~"^(cafe|restaurant|bar|pub|ice_cream|biergarten|fast_food)$"]${inArea};\n` +
     `  way["amenity"~"^(cafe|restaurant|bar|pub|ice_cream|biergarten|fast_food)$"]${inArea};\n` +
     `  node["amenity"="fountain"]${inArea};\n` +

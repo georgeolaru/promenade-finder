@@ -148,10 +148,14 @@
           coords: el.geometry.map(function (g) { return [g.lat, g.lon]; })
         });
         latSum += el.geometry[0].lat; latN++;
+      } else if (el.type === 'relation' && el.center && el.tags && el.tags.place === 'square') {
+        // Overpass gives us a centre, not the boundary. Keep the name for
+        // neighbouring streets without drawing a polygon or counting its perimeter.
+        squareNodes.push({lat: el.center.lat, lon: el.center.lon, name: el.tags.name, key: 'r' + el.id});
       } else if (el.type === 'node') {
         var nk = classifyNode(el.tags);
         if (!nk) return;
-        if (nk === 'square-node') squareNodes.push({ lat: el.lat, lon: el.lon, name: el.tags.name });
+        if (nk === 'square-node') squareNodes.push({ lat: el.lat, lon: el.lon, name: el.tags.name, key: 'n' + el.id });
         else pois.push({ lat: el.lat, lon: el.lon, kind: nk, name: el.tags && el.tags.name });
       } else if (el.type === 'way' && el.center) {
         var wk = classifyWay(el.tags);
@@ -248,6 +252,7 @@
       var cc = proj.cellOf(p.lat, p.lon);
       var c = cell(cc[0], cc[1]);
       c.square += 40;
+      if (p.name) c.wayLen[p.key] = 40;
       c.samples.push([p.lat, p.lon]);
     });
 
@@ -315,6 +320,10 @@
     var wayById = {};
     ways.forEach(function (w) { wayById[w.id] = w; });
 
+    squareNodes.forEach(function (p) {
+      if (p.name) wayById[p.key] = { id: p.key, kind: 'square', name: p.name };
+    });
+
     var areas = clusters.map(function (members) {
       var total = 0, ped = 0, living = 0, foot = 0, food = 0, other = 0, beach = 0, pier = 0, parkpath = 0, playg = 0, furn = 0;
       var water = false, park = false, keyword = false;
@@ -353,7 +362,7 @@
       if (samples.length) { clat /= samples.length; clon /= samples.length; }
 
       var highlightIds = {};
-      named.slice(0, 12).forEach(function (x) { highlightIds[x.way.id] = true; });
+      named.filter(function (x) { return x.way.coords; }).slice(0, 12).forEach(function (x) { highlightIds[x.way.id] = true; });
 
       var fallbackLabel = 'Walkable area';
       if (!names.length) {

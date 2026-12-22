@@ -1534,3 +1534,276 @@ summary {
   font-size: 14px;
   min-height: 40px;
 }
+
+/* Outings and their walking directions */
+.tabs.with-routes {
+  gap: 5px;
+  padding-inline: calc(var(--edge) * 0.6);
+}
+.tabs.with-routes button {
+  gap: 5px;
+  font-size: 15px;
+  flex: auto;
+  white-space: nowrap;
+}
+.with-routes .symbol {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 1330px) {
+  .tabs.with-routes .symbol {
+    display: none;
+  }
+}
+@media (max-width: 374px) {
+  .tabs.with-routes button {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .tabs.with-routes b {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+}
+.gelato {
+  --accent: #bb4538;
+}
+.greenhouse {
+  --accent: #22724d;
+}
+.palace {
+  --accent: #954f21;
+}
+.lake {
+  --accent: #13698a;
+}
+.route-line {
+  stroke: var(--accent);
+}
+.guide-pin.route i,
+.outing .number,
+.timeline b {
+  background: var(--accent, var(--green));
+}
+.guide-pin.route .symbol {
+  width: 19px;
+  height: 19px;
+}
+.guide-pin.route:is(.active, :hover, .hover) .pin-label {
+  background: var(--accent, var(--green));
+}
+.outing .meta {
+  line-height: 1.35;
+}
+.outing .tag:first-child {
+  background: #fff0d3;
+  color: #7a4918;
+}
+.outing .result {
+  padding-block: 19px;
+}
+.outing .tags {
+  row-gap: 4px;
+}
+.itinerary .links {
+  padding: 14px 0 0;
+}
+.walk-summary,
+.leg,
+.timeline button,
+.place-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.walk-summary {
+  color: var(--accent);
+  font-weight: 680;
+  font-size: 15px;
+}
+.walk-summary .symbol {
+  width: 18px;
+}
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 16px;
+}
+.timeline li {
+  position: relative;
+  padding-left: 44px;
+}
+.timeline li:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  bottom: calc(100% - 58px);
+  height: 44px;
+  width: 2px;
+  background: repeating-linear-gradient(var(--accent) 0 4px, transparent 4px 8px);
+  opacity: 0.55;
+}
+.timeline li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  bottom: 0;
+  top: calc(var(--top, 0px) + 35px);
+  width: 2px;
+  background: var(--line);
+}
+.timeline li:not(:first-child) {
+  --top: 40px;
+}
+.leg {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  height: 40px;
+}
+.leg .symbol,
+.place-link .symbol {
+  width: 16px;
+  height: 16px;
+}
+.timeline [data-action='step'] {
+  margin-left: -44px;
+  width: calc(100% + 44px);
+  gap: 12px;
+  min-height: 38px;
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--ink);
+  font-weight: 750;
+  text-align: left;
+  scroll-margin-block: 74px 40px;
+}
+.timeline b {
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: white;
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.timeline button[aria-pressed='true'] b,
+.timeline button:hover b {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 17%, white);
+}
+.timeline [data-action='step'] .symbol {
+  margin-left: auto;
+  color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+.timeline button:is(:hover, [aria-pressed='true']) {
+  color: var(--accent);
+}
+.detail .timeline p,
+.detail .tip p {
+  font-size: 14px;
+  line-height: 1.52;
+  margin: 3px 0 0;
+  color: #46554d;
+}
+.place-link {
+  font-size: 13px;
+  min-height: 32px;
+  color: var(--green);
+  gap: 1px;
+}
+.place-link:hover {
+  text-decoration: underline;
+}
+.tip {
+  background: #f5efdf;
+  border-radius: 14px;
+  padding: 14px 16px 9px;
+}
+.tip > a,
+.tip > button {
+  margin-right: 12px;
+}
+.detail .tip a {
+  font-size: 13px;
+}
+.itinerary .muted a {
+  min-height: 0;
+  font-size: inherit;
+}
+@media (max-width: 760px) {
+  .outing .result {
+    padding-block: 15px;
+  }
+  .timeline {
+    margin-top: 13px;
+  }
+  .outing .tag {
+    font-size: 11.5px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 374px) {
+  .outing .result {
+    gap: 10px;
+  }
+  .outing .tag {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  .walk-summary {
+    font-size: 14px;
+  }
+}
+
+.route-filters .chip {
+  padding-inline: 10px;
+}
+@media (max-width: 410px), (min-width: 761px) and (max-width: 1120px) {
+  .route-filters .chip {
+    font-size: 12px;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .route-filters .symbol {
+    width: 14px;
+  }
+}
+@media (max-width: 374px) {
+  .route-filters .symbol {
+    display: none;
+  }
+  .guide-pin.step i {
+    inset: 2px;
+    border-width: 2px;
+    font-size: 13px;
+  }
+}
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 580;
+}
+.pause .symbol {
+  width: 15px;
+  height: 15px;
+}
+.pause .place-link {
+  margin-left: auto;
+}
+@media (max-width: 374px) {
+  .pause,
+  .pause .place-link {
+    font-size: 12px;
+  }
+}
